@@ -264,6 +264,24 @@ html.js [data-reveal].is-in .kinetic-word,
   .kinetic-word { opacity: 1; transform: none; filter: none; transition: none; }
 }
 
+/* Scroll-scrubbed variant: used on the big section headings. No timed
+   transition — the word's opacity/position/blur are a direct function of
+   --p (scroll progress, 0-1), set by js/kinetic-type.js, so the text
+   visibly builds in as the heading moves up the screen. */
+.kinetic-host.kinetic-scroll {
+  opacity: 1; transform: none; filter: none; transition: none;
+}
+.kinetic-host.kinetic-scroll .kinetic-word {
+  --w: clamp(0, calc(var(--p, 0) * 1.5 - var(--i) * 0.16), 1);
+  opacity: var(--w);
+  transform: translateY(calc((1 - var(--w)) * .5em)) scale(calc(.95 + var(--w) * .05));
+  filter: blur(calc((1 - var(--w)) * 5px));
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-host.kinetic-scroll .kinetic-word { opacity: 1; transform: none; filter: none; }
+}
+
 /* The header was already tight at phone widths (brand name plus two nav
    links); the toggle is the item most worth keeping visible, so on small
    screens the brand text shrinks and the nav wraps under it instead of
