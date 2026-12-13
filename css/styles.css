@@ -58,6 +58,47 @@ html[data-palette="cream-ink"] {
   --photo-radius: 6px;
 }
 
+/* "Night Valley": festival palette (Dec 2026). Near-black ground,
+   warm white ink, hot-pink accent, teal pop. Dark like the default
+   Midnight Reel palette, so it needs no component override block. */
+html[data-palette="night-valley"] {
+  --display: 'Anton', var(--sans);
+  --bg: #0A0A0F;
+  --card: #15131C;
+  --ink: #F5F0E8;
+  --mute: #9B96A8;
+  --line: rgba(245, 240, 232, .14);
+  --acc: #FF4D8D;
+  --acc-hover: #FF6FA0;
+  --onacc: #0A0A0F;
+  --pop: #2FE6C4;
+  --band: #0A0A0F;
+  --on-band: #F5F0E8;
+  --glow: rgba(255, 77, 141, .35);
+  --photo-radius: 8px;
+}
+
+/* "Golden Hour": the day twin of Night Valley. Same cream ground and
+   terracotta accent as Cream & ink, plum as the secondary pop. Light
+   bg replacing a dark default, so it needs the same kind of component
+   override block as Cream & ink, just under its own palette name. */
+html[data-palette="golden-hour"] {
+  --display: 'Anton', var(--sans);
+  --bg: #F3EEE3;
+  --card: #FFFFFF;
+  --ink: #1A1410;
+  --mute: #6B5D52;
+  --line: rgba(26, 20, 16, .18);
+  --acc: #D9541E;
+  --acc-hover: #BF4617;
+  --onacc: #FFFFFF;
+  --pop: #5C3350;
+  --band: #1A1410;
+  --on-band: #F3EEE3;
+  --glow: rgba(217, 84, 30, .25);
+  --photo-radius: 6px;
+}
+
 /* ---------- Base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -126,6 +167,24 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 .progress { position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; }
 .progress-bar { height: 100%; width: 0%; background: var(--acc); }
 
+.palette-toggle {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  background: transparent; border: 1.5px solid var(--ink); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.palette-toggle:hover { background: var(--ink); color: var(--bg); }
+
+/* The header was already tight at phone widths (brand name plus two nav
+   links); the toggle is the item most worth keeping visible, so on small
+   screens the brand text shrinks and the nav wraps under it instead of
+   pushing the toggle off-screen. */
+@media (max-width: 560px) {
+  .site-header { flex-wrap: wrap; row-gap: 10px; }
+  .brand { font-size: 15px; }
+  .site-nav { order: 3; width: 100%; }
+}
+
 /* ---------- Buttons ---------- */
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -152,11 +211,11 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 /* ---------- Shared type ---------- */
 
 .h2 {
-  margin: 0; font-weight: 800;
+  margin: 0; font-weight: 800; font-family: var(--display, var(--sans));
   font-size: clamp(48px, 7vw, 104px); line-height: .88; letter-spacing: -.045em;
 }
 .h2-xl {
-  margin: 0; font-weight: 800;
+  margin: 0; font-weight: 800; font-family: var(--display, var(--sans));
   font-size: clamp(56px, 9vw, 140px); line-height: .85; letter-spacing: -.05em;
 }
 .narrator {
@@ -232,6 +291,56 @@ html[data-palette="cream-ink"] .thumb {
 
 html[data-palette="cream-ink"] a:focus-visible,
 html[data-palette="cream-ink"] button:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   Golden Hour overrides. Same reasoning as Cream & ink above,
+   since both put a light ground under a dark-ground default.
+   ========================================================== */
+
+html[data-palette="golden-hour"] .portrait .sticker-r,
+html[data-palette="golden-hour"] .feature-badge,
+html[data-palette="golden-hour"] .sticker {
+  background: var(--card);
+  color: var(--mute);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+html[data-palette="golden-hour"] .theatre-kicker,
+html[data-palette="golden-hour"] .next-kicker,
+html[data-palette="golden-hour"] .hero-cap .is-pop {
+  color: rgba(26, 20, 16, .65);
+}
+
+html[data-palette="golden-hour"] .footer-line .it {
+  color: var(--acc);
+}
+
+html[data-palette="golden-hour"] .hero-caps {
+  color: #f9f5ec;
+}
+
+html[data-palette="golden-hour"] .next-fill,
+html[data-palette="golden-hour"] .ticker-track span::after {
+  background: var(--acc);
+}
+
+html[data-palette="golden-hour"] .portrait img,
+html[data-palette="golden-hour"] .cast-card img {
+  box-sizing: border-box;
+  border: 10px solid var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+html[data-palette="golden-hour"] .thumb {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+html[data-palette="golden-hour"] a:focus-visible,
+html[data-palette="golden-hour"] button:focus-visible {
   outline: 2px solid var(--acc);
   outline-offset: 2px;
 }

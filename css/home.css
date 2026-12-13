@@ -20,7 +20,7 @@
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px;
 }
 .hero-title h1 {
-  margin: 0; font-weight: 800;
+  margin: 0; font-weight: 800; font-family: var(--display, var(--sans));
   font-size: clamp(40px, 7vw, 124px); line-height: .86; letter-spacing: -.045em;
 }
 .hero-title h1 .it { letter-spacing: -.02em; color: var(--acc); }
@@ -45,7 +45,7 @@
   bottom: clamp(110px, 16vh, 150px); display: grid;
 }
 .hero-cap {
-  grid-area: 1 / 1; margin: 0; opacity: 0;
+  grid-area: 1 / 1; margin: 0; opacity: 0; font-family: var(--display, var(--sans));
   font-weight: 800; font-size: clamp(34px, 6vw, 92px); line-height: .95; letter-spacing: -.035em; text-wrap: balance;
 }
 .hero-cap:first-child { opacity: 1; }
@@ -132,7 +132,7 @@
   padding: 0 var(--gutter); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 56px);
 }
 .episodes-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; }
-.episodes-title { margin: 0; font-weight: 800; font-size: clamp(64px, 12vw, 184px); line-height: .82; letter-spacing: -.05em; }
+.episodes-title { margin: 0; font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(64px, 12vw, 184px); line-height: .82; letter-spacing: -.05em; }
 .episodes-head .narrator { max-width: 24ch; line-height: 1.25; color: var(--mute); }
 
 .thumb {
@@ -168,7 +168,7 @@
 .feature-kicker { color: var(--acc); }
 .credits { margin: 0; font-size: 16px; line-height: 1.55; color: var(--mute); }
 .credits strong { color: var(--ink); font-weight: 600; }
-.feature-copy h3 { margin: 0; font-weight: 800; font-size: clamp(48px, 6vw, 88px); line-height: .88; letter-spacing: -.045em; }
+.feature-copy h3 { margin: 0; font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(48px, 6vw, 88px); line-height: .88; letter-spacing: -.045em; }
 
 .rail-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .rail-title { font-weight: 800; font-size: 22px; letter-spacing: -.02em; white-space: nowrap; }
@@ -198,7 +198,7 @@ a.rail-item:hover { transform: translateY(-6px); }
   position: absolute; z-index: 1; right: 10px; top: 10px;
   background: var(--acc); color: var(--onacc); font-size: 10px; padding: 4px 8px; border-radius: 999px;
 }
-.rail-name { font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.rail-name { font-weight: 800; font-family: var(--display, var(--sans)); font-size: 22px; letter-spacing: -.02em; }
 .rail-date { color: var(--mute); }
 
 .soon-box {
@@ -216,9 +216,51 @@ a.rail-item:hover { transform: translateY(-6px); }
 .site-footer { background: var(--band); color: var(--on-band); padding: clamp(80px, 14vh, 150px) var(--gutter) 36px; }
 html[data-palette="cream-ink"] .site-footer { background: var(--bg); color: var(--mute); }
 .site-footer .wrap { display: flex; flex-direction: column; gap: 64px; }
-.footer-line { margin: 0; font-weight: 800; font-size: clamp(48px, 9vw, 140px); line-height: .86; letter-spacing: -.045em; }
+.footer-line { margin: 0; font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(48px, 9vw, 140px); line-height: .86; letter-spacing: -.045em; }
 .footer-line .it { color: var(--pop); }
 .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; opacity: .75; }
+
+/* ---------- Festival hero treatment ----------
+   Real photographed/generated glow and grain, layered onto the
+   existing trailer stage. No markup changes: both are pseudo-elements,
+   so every other palette keeps the plain hero exactly as it was.
+   Order bottom to top stays: photo, glow, dark scrim, captions. */
+
+html[data-palette="night-valley"] .hero-still::after,
+html[data-palette="golden-hour"] .hero-still::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("../assets/festival-glow.webp");
+  background-size: 65% auto; background-position: 88% 12%; background-repeat: no-repeat;
+  pointer-events: none;
+}
+html[data-palette="night-valley"] .hero-still::after { mix-blend-mode: screen; opacity: .5; }
+html[data-palette="golden-hour"] .hero-still::after { mix-blend-mode: multiply; opacity: .18; }
+
+html[data-palette="night-valley"] .hero-frame::after,
+html[data-palette="golden-hour"] .hero-frame::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("../assets/festival-grain.webp");
+  background-size: 420px; pointer-events: none;
+}
+html[data-palette="night-valley"] .hero-frame::after { mix-blend-mode: overlay; opacity: .4; }
+html[data-palette="golden-hour"] .hero-frame::after { mix-blend-mode: overlay; opacity: .12; }
+
+/* Footer picks up a thin, dimmed truss/rig divider along its top edge. */
+html[data-palette="night-valley"] .site-footer,
+html[data-palette="golden-hour"] .site-footer {
+  position: relative;
+}
+html[data-palette="night-valley"] .site-footer::before,
+html[data-palette="golden-hour"] .site-footer::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 90px;
+  background-image: url("../assets/festival-truss.webp");
+  background-size: cover; background-position: center;
+}
+html[data-palette="night-valley"] .site-footer::before { opacity: .5; }
+html[data-palette="golden-hour"] .site-footer::before { opacity: .25; filter: invert(1); }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track { animation: none; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="cream-ink" data-reveal-style="rise">
+<html lang="en" data-palette="night-valley" data-reveal-style="rise">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P59XPLMCXL"></script>
@@ -14,9 +14,19 @@
 <title>Episode 03: SEO to GEO · My Semester, in Scenes</title>
 <meta name="description" content="Season 01, Episode 03. SEO to GEO with Cindy Leong, Head of Scaled Agency Development, APAC at LinkedIn, 13 November 2026.">
 <script>document.documentElement.classList.add('js');</script>
+<script>
+  (function(){
+    try {
+      if (localStorage.getItem('palette-mode') === 'day') {
+        document.documentElement.setAttribute('data-palette','golden-hour');
+      }
+    } catch (e) {}
+  })();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Anton&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/episode.css">
 <link rel="stylesheet" href="css/linkedin-feed-game.css">
@@ -28,6 +38,7 @@
   <a class="brand" href="index.html"><span class="brand-dot"></span>My Semester, in Scenes</a>
   <a class="mono hover-acc" href="index.html#episodes">← All episodes</a>
   <div class="progress"><div class="progress-bar" data-progress></div></div>
+  <button class="palette-toggle" type="button" data-palette-toggle>Day mode</button>
 </header>
 
 <!-- A thread down the margin that fills as you scroll, with a dot per
@@ -359,6 +370,7 @@
 
 </main>
 
+<script src="js/palette-toggle.js" defer></script>
 <script src="js/episode.js" defer></script>
 <script src="js/episode-03-motion.js" defer></script>
 <script src="js/episode-03-game.js" defer></script>

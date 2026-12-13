@@ -20,7 +20,7 @@
   padding: 6px 10px; border-radius: 999px;
 }
 .ep-title {
-  margin: 0; font-weight: 800;
+  margin: 0; font-weight: 800; font-family: var(--display, var(--sans));
   font-size: clamp(76px, 12vw, 190px); line-height: .82; letter-spacing: -.055em;
 }
 .ep-title .it { letter-spacing: -.03em; color: var(--acc); }
@@ -180,7 +180,7 @@ a.next-card:hover { opacity: .88; }
 .next-info { display: flex; flex-direction: column; gap: 16px; }
 .next-kicker { color: var(--pop); }
 .next-title {
-  font-weight: 800; font-size: clamp(40px, 5vw, 72px); line-height: .9; letter-spacing: -.045em;
+  font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(40px, 5vw, 72px); line-height: .9; letter-spacing: -.045em;
 }
 .next-track { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .15); overflow: hidden; }
 .next-fill { height: 100%; width: 0%; background: var(--pop); animation: next-fill 8s linear infinite; }
