@@ -5,8 +5,45 @@
 /* ---------- Opener ---------- */
 
 .opener {
+  position: relative; isolation: isolate; overflow: hidden;
   padding: clamp(100px, 16vh, 140px) var(--gutter) clamp(64px, 10vh, 110px);
 }
+/* Faint fog + glow behind the title, the same atmosphere the homepage
+   hero uses, so this page reads as the next screen in the same show
+   rather than a separate site. Night-valley only; day mode stays clean. */
+.opener-fog, .opener-glow { position: absolute; z-index: -1; pointer-events: none; opacity: 0; }
+.opener-fog {
+  inset: -10% -10% 40% -10%;
+  background-image: url("../assets/festival-fog.webp"); background-size: cover; background-position: center;
+  mix-blend-mode: screen;
+}
+.opener-glow {
+  inset: -30% auto 20% -12%; width: 58%;
+  background-image: url("../assets/festival-glow.webp"); background-size: 100% auto; background-position: center; background-repeat: no-repeat;
+  mix-blend-mode: screen;
+}
+html[data-palette="night-valley"] .opener-fog { opacity: .14; }
+html[data-palette="night-valley"] .opener-glow { opacity: .2; }
+
+/* Day badge: the same white month/day tile the homepage Showdown cards
+   use, so the two screens share a visual vocabulary. */
+.day-badge {
+  display: inline-flex; flex-direction: column; align-items: center; line-height: 1;
+  background: #F5F0E8; color: #16150f; border-radius: 8px; padding: 7px 11px;
+  font-family: var(--mono); font-weight: 700; flex-shrink: 0;
+}
+.day-badge span { font-size: 10px; letter-spacing: .1em; }
+.day-badge strong { font-size: 18px; letter-spacing: -.02em; }
+
+/* Small photo-prop badge, reused from the homepage lineup cards — the
+   same detail turning up again ties this page back to that one. */
+.photo-badge {
+  position: absolute; z-index: 2; right: -10px; bottom: -10px; width: 38px; height: 38px;
+  border-radius: 50%; overflow: hidden; transform: rotate(-8deg);
+  border: 2px solid var(--bg); box-shadow: 0 6px 14px rgba(0, 0, 0, .5);
+}
+.photo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cast-card-photo { position: relative; display: block; }
 .opener-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
@@ -78,8 +115,11 @@ html.js [data-reveal].lower-third.is-in { opacity: 1; transform: none; }
 }
 .cast-card { display: flex; flex-direction: column; gap: 14px; }
 /* 4:5, at most 260px tall. object-position on each image keeps the face in view. */
-.cast-card img {
-  width: 100%; max-width: 208px; aspect-ratio: 4 / 5; max-height: 260px; object-fit: cover; border-radius: var(--photo-radius);
+.cast-card-photo {
+  width: 100%; max-width: 208px; aspect-ratio: 4 / 5; max-height: 260px; border-radius: var(--photo-radius); overflow: visible;
+}
+.cast-card-photo img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: var(--photo-radius); display: block;
 }
 .cast-card h3 {
   margin: 0; font-weight: 800; font-size: 30px; letter-spacing: -.03em; line-height: 1;
@@ -221,7 +261,7 @@ a.next-card:hover { opacity: .88; }
 /* Phones: each guest star is a row, 76px photo on the left */
 @media (max-width: 720px) {
   .cast-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
-  .cast-card img { grid-row: span 3; width: 76px; max-width: none; aspect-ratio: 1; max-height: none; }
+  .cast-card-photo { grid-row: span 3; width: 76px; max-width: none; aspect-ratio: 1; max-height: none; }
   .cast-card .pill-link { justify-self: start; }
 }
 
