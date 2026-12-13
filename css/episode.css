@@ -29,6 +29,30 @@
 .credits strong { color: var(--ink); font-weight: 600; }
 
 .key-art-wrap { position: relative; }
+
+/* ---------- Broadcast lower-third ----------
+   A TV-style name/title caption over the key art, in the spirit of a
+   news or documentary lower-third. Slides in from the left once the
+   opener is in view, reusing the site's existing reveal-on-scroll
+   mechanism rather than new JS. */
+.lower-third {
+  position: absolute; left: 0; bottom: clamp(20px, 4vh, 40px); z-index: 2;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 10px 22px 10px 16px; max-width: calc(100% - 28px);
+  background: var(--band); color: var(--on-band);
+  border-left: 4px solid var(--acc);
+}
+.lower-third-name { font-weight: 800; font-size: 19px; letter-spacing: -.01em; line-height: 1.2; }
+.lower-third-role { font-size: 10px; letter-spacing: .1em; opacity: .75; }
+
+html.js [data-reveal].lower-third {
+  opacity: 0; transform: translateX(-100%);
+  transition: opacity .4s var(--ease) var(--d, 0ms), transform .6s var(--ease) var(--d, 0ms);
+}
+html.js [data-reveal].lower-third.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal].lower-third { opacity: 1; transform: none; transition: none; }
+}
 /* Landscape 4:3, never taller than 60% of the screen. Width follows, so it never squashes. */
 .key-art {
   aspect-ratio: 4 / 3; max-width: calc(60vh * 4 / 3); border-radius: var(--photo-radius); overflow: hidden;

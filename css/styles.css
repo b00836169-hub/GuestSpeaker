@@ -4,6 +4,23 @@
    Default is "Midnight Reel".
    ========================================================== */
 
+/* Cross-document view transitions: when supported (Chromium), clicking
+   an episode card morphs its thumbnail into the next page's hero photo
+   instead of a hard page load. Unsupported browsers just navigate
+   normally — this is additive, nothing depends on it. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .35s;
+}
+
 :root {
   --bg: #0d0f1a;
   --card: #171a2a;
@@ -175,6 +192,67 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 }
 .palette-toggle:hover { background: var(--ink); color: var(--bg); }
 
+/* ---------- Brand ident bumper ----------
+   A short title card before the page settles, once per tab session. */
+.brand-ident {
+  position: fixed; inset: 0; z-index: 999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: var(--bg); color: var(--ink);
+  opacity: 1; transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+.brand-ident-dot {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--acc);
+  transform: scale(0);
+}
+.brand-ident.is-in .brand-ident-dot { animation: ident-dot .6s var(--ease) forwards; }
+@keyframes ident-dot {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+.brand-ident-word {
+  margin: 0; font-family: var(--display, var(--sans)); font-weight: 800;
+  font-size: clamp(26px, 5vw, 54px); letter-spacing: -.02em;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .32em;
+}
+.brand-ident-word span {
+  opacity: 0; transform: translateY(16px); display: inline-block;
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+  transition-delay: calc(var(--i) * 90ms + 150ms);
+}
+.brand-ident.is-in .brand-ident-word span { opacity: 1; transform: none; }
+.brand-ident-tag {
+  opacity: 0; transition: opacity .5s var(--ease) .75s;
+  letter-spacing: .16em;
+}
+.brand-ident.is-in .brand-ident-tag { opacity: .6; }
+.brand-ident.is-out { opacity: 0; transform: scale(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-ident { display: none; }
+}
+
+/* ---------- Kinetic typography ----------
+   Title-sequence word stagger for the hero title and each episode
+   title. .kinetic-host cancels the generic block-level reveal (where
+   one applies) so only the individual words animate. */
+html.js [data-reveal].kinetic-host {
+  opacity: 1; transform: none; filter: none; transition: none;
+}
+.kinetic-word {
+  display: inline-block;
+  opacity: 0; transform: translateY(.4em); filter: blur(6px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease), filter .6s var(--ease);
+  transition-delay: calc(var(--i) * 70ms);
+}
+html.js [data-reveal].is-in .kinetic-word,
+.kinetic-onload.is-in .kinetic-word {
+  opacity: 1; transform: none; filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-word { opacity: 1; transform: none; filter: none; transition: none; }
+}
+
 /* The header was already tight at phone widths (brand name plus two nav
    links); the toggle is the item most worth keeping visible, so on small
    screens the brand text shrinks and the nav wraps under it instead of
@@ -183,6 +261,29 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
   .site-header { flex-wrap: wrap; row-gap: 10px; }
   .brand { font-size: 15px; }
   .site-nav { order: 3; width: 100%; }
+  .season-dots { order: 2; }
+}
+
+/* ---------- Season progress ----------
+   Six dots, one per episode, on every page's header: a small
+   persistent thread tying the pages together. The current episode's
+   dot sits larger and pulses gently; the homepage shows the full row
+   unlit, since the episode rail itself is already the season map. */
+.season-dots { display: flex; align-items: center; gap: 6px; }
+.season-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--line);
+  transition: background .3s var(--ease), transform .3s var(--ease);
+}
+.season-dot.is-current {
+  background: var(--acc); transform: scale(1.7);
+  animation: season-pulse 2.2s ease-in-out infinite;
+}
+@keyframes season-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--glow); }
+  50% { box-shadow: 0 0 0 4px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-dot.is-current { animation: none; }
 }
 
 /* ---------- Buttons ---------- */

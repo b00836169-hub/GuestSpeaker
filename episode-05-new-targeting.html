@@ -38,6 +38,7 @@
   <a class="brand" href="index.html"><span class="brand-dot"></span>My Semester, in Scenes</a>
   <a class="mono hover-acc" href="index.html#episodes">← All episodes</a>
   <div class="progress"><div class="progress-bar" data-progress></div></div>
+  <div class="season-dots" aria-hidden="true" title="Season 01"><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot is-current"></span><span class="season-dot"></span></div>
   <button class="palette-toggle" type="button" data-palette-toggle>Day mode</button>
 </header>
 
@@ -68,7 +69,11 @@
       </div>
       <div class="key-art-wrap" data-reveal style="--d:200ms">
         <div class="key-art" data-parallax>
-          <img src="assets/shiva-grover.png" alt="Shiva Grover" width="800" height="800" style="object-position:50% 30%">
+          <img src="assets/shiva-grover.png" alt="Shiva Grover" width="800" height="800" style="object-position:50% 30%;view-transition-name:ep05-art">
+        </div>
+        <div class="lower-third" data-reveal style="--d:500ms">
+          <span class="lower-third-name">Melissa Yik &amp; Shiva Grover</span>
+          <span class="lower-third-role mono">M&amp;C Saatchi Performance</span>
         </div>
         <span class="sticker">Episode 05</span>
       </div>
@@ -328,7 +333,7 @@
       <p class="narrator next-line" data-reveal>"That is the end of episode five. One more, from the platform itself."</p>
       <a class="next-card" href="episode-06-the-feed-you-choose.html" data-reveal style="--d:120ms">
         <div class="next-thumb">
-          <img src="assets/yinren-peh.png" alt="Yinren Peh" loading="lazy" style="object-position:50% 20%">
+          <img src="assets/yinren-peh.png" alt="Yinren Peh" loading="lazy" style="object-position:50% 20%;view-transition-name:ep06-art">
           <span class="next-num" aria-hidden="true">06</span>
         </div>
         <div class="next-info">
@@ -347,6 +352,8 @@
 </main>
 
 <script src="js/palette-toggle.js" defer></script>
+<script src="js/brand-ident.js" defer></script>
+<script src="js/kinetic-type.js" defer></script>
 <script src="js/episode.js" defer></script>
 <script src="js/episode-05-motion.js" defer></script>
 <script src="js/episode-05-game.js" defer></script>

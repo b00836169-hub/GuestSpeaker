@@ -37,6 +37,7 @@
   <a class="brand" href="index.html"><span class="brand-dot"></span>My Semester, in Scenes</a>
   <a class="mono hover-acc" href="index.html#episodes">← All episodes</a>
   <div class="progress"><div class="progress-bar" data-progress></div></div>
+  <div class="season-dots" aria-hidden="true" title="Season 01"><span class="season-dot is-current"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span></div>
   <button class="palette-toggle" type="button" data-palette-toggle>Day mode</button>
 </header>
 
@@ -60,7 +61,11 @@
       </div>
       <div class="key-art-wrap" data-reveal style="--d:200ms">
         <div class="key-art" data-parallax>
-          <img src="assets/ep01-key-art.jpg" alt="Rishabh, Nirvan and Yibo presenting at ESSEC" width="2048" height="1536">
+          <img src="assets/ep01-key-art.jpg" alt="Rishabh, Nirvan and Yibo presenting at ESSEC" width="2048" height="1536" style="view-transition-name:ep01-art">
+        </div>
+        <div class="lower-third" data-reveal style="--d:500ms">
+          <span class="lower-third-name">Rishabh, Nirvan &amp; Yibo</span>
+          <span class="lower-third-role mono">The LaunchLab team &middot; Singapore American School</span>
         </div>
         <span class="sticker">Episode 01</span>
       </div>
@@ -262,7 +267,7 @@
       <p class="narrator next-line" data-reveal>“That is the end of episode one. Episode two is ready.”</p>
       <a class="next-card" href="episode-02-virtual-team.html" data-reveal style="--d:120ms">
         <div class="next-thumb" style="border:0;overflow:hidden">
-          <img src="assets/ep02-group-photo.jpg" alt="Episode 02: our class with Nick Goh" width="1600" height="1200" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%">
+          <img src="assets/ep02-group-photo.jpg" alt="Episode 02: our class with Nick Goh" width="1600" height="1200" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;view-transition-name:ep02-art">
           <span class="next-num" aria-hidden="true" style="-webkit-text-stroke-color:rgba(255,255,255,.8)">02</span>
         </div>
         <div class="next-info">
@@ -281,6 +286,8 @@
 </main>
 
 <script src="js/palette-toggle.js" defer></script>
+<script src="js/brand-ident.js" defer></script>
+<script src="js/kinetic-type.js" defer></script>
 <script src="js/episode.js" defer></script>
 <script src="js/launch-day-game.js" defer></script>
 </body>

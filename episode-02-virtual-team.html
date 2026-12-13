@@ -38,6 +38,7 @@
   <a class="brand" href="index.html"><span class="brand-dot"></span>My Semester, in Scenes</a>
   <a class="mono hover-acc" href="index.html#episodes">← All episodes</a>
   <div class="progress"><div class="progress-bar" data-progress></div></div>
+  <div class="season-dots" aria-hidden="true" title="Season 01"><span class="season-dot"></span><span class="season-dot is-current"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span></div>
   <button class="palette-toggle" type="button" data-palette-toggle>Day mode</button>
 </header>
 
@@ -60,10 +61,14 @@
           <a class="btn btn-outline" href="#notes">Read my notes</a>
         </div>
       </div>
-      <div class="ep02-media" data-reveal style="--d:200ms">
+      <div class="ep02-media" data-reveal style="--d:200ms;view-transition-name:ep02-art">
         <div class="ep02-media-bg"><canvas data-team-graphic aria-hidden="true"></canvas></div>
         <div class="ep02-clip">
           <video src="assets/ep02-session-clip.mp4" autoplay loop muted playsinline preload="metadata" aria-label="A short clip from the session with Nick Goh"></video>
+        </div>
+        <div class="lower-third" data-reveal style="--d:500ms">
+          <span class="lower-third-name">Nick Goh</span>
+          <span class="lower-third-role mono">CEO, INSPIRO Consulting</span>
         </div>
         <span class="sticker">Episode 02</span>
       </div>
@@ -254,7 +259,7 @@
       <p class="narrator next-line" data-reveal>"That is the end of episode two. Episode three is already live."</p>
       <a class="next-card" href="episode-03-seo-to-geo.html" data-reveal style="--d:120ms">
         <div class="next-thumb">
-          <img src="assets/ep03-key-art.jpg" alt="Cindy Leong presenting The LinkedIn Ecosystem" loading="lazy">
+          <img src="assets/ep03-key-art.jpg" alt="Cindy Leong presenting The LinkedIn Ecosystem" loading="lazy" style="view-transition-name:ep03-art">
           <span class="next-num" aria-hidden="true">03</span>
         </div>
         <div class="next-info">
@@ -273,6 +278,8 @@
 </main>
 
 <script src="js/palette-toggle.js" defer></script>
+<script src="js/brand-ident.js" defer></script>
+<script src="js/kinetic-type.js" defer></script>
 <script src="js/episode.js" defer></script>
 <script src="js/team-graphic.js" defer></script>
 <script src="js/episode-02.js" defer></script>

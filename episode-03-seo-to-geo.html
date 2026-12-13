@@ -38,6 +38,7 @@
   <a class="brand" href="index.html"><span class="brand-dot"></span>My Semester, in Scenes</a>
   <a class="mono hover-acc" href="index.html#episodes">← All episodes</a>
   <div class="progress"><div class="progress-bar" data-progress></div></div>
+  <div class="season-dots" aria-hidden="true" title="Season 01"><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot is-current"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span></div>
   <button class="palette-toggle" type="button" data-palette-toggle>Day mode</button>
 </header>
 
@@ -72,7 +73,11 @@
       </div>
       <div class="key-art-wrap" data-reveal style="--d:200ms">
         <div class="key-art" data-parallax>
-          <img src="assets/ep03-key-art.jpg" alt="Cindy Leong presenting The LinkedIn Ecosystem at ESSEC" width="2576" height="1932">
+          <img src="assets/ep03-key-art.jpg" alt="Cindy Leong presenting The LinkedIn Ecosystem at ESSEC" width="2576" height="1932" style="view-transition-name:ep03-art">
+        </div>
+        <div class="lower-third" data-reveal style="--d:500ms">
+          <span class="lower-third-name">Cindy Leong</span>
+          <span class="lower-third-role mono">Head of Scaled Agency Development, APAC &middot; LinkedIn</span>
         </div>
         <span class="sticker">Episode 03</span>
       </div>
@@ -352,7 +357,7 @@
       <p class="narrator next-line" data-reveal>"That is the end of episode three. Next, a lesson about ideas that all sound the same."</p>
       <a class="next-card" href="episode-04-six-ideas.html" data-reveal style="--d:120ms">
         <div class="next-thumb">
-          <img src="assets/vitaliy-nechaev.png" alt="Vitaliy Nechaev" loading="lazy" style="object-position:50% 20%">
+          <img src="assets/vitaliy-nechaev.png" alt="Vitaliy Nechaev" loading="lazy" style="object-position:50% 20%;view-transition-name:ep04-art">
           <span class="next-num" aria-hidden="true">04</span>
         </div>
         <div class="next-info">
@@ -371,6 +376,8 @@
 </main>
 
 <script src="js/palette-toggle.js" defer></script>
+<script src="js/brand-ident.js" defer></script>
+<script src="js/kinetic-type.js" defer></script>
 <script src="js/episode.js" defer></script>
 <script src="js/episode-03-motion.js" defer></script>
 <script src="js/episode-03-game.js" defer></script>

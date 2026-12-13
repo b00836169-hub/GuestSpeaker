@@ -38,6 +38,7 @@
   <a class="brand" href="index.html"><span class="brand-dot"></span>My Semester, in Scenes</a>
   <a class="mono hover-acc" href="index.html#episodes">← All episodes</a>
   <div class="progress"><div class="progress-bar" data-progress></div></div>
+  <div class="season-dots" aria-hidden="true" title="Season 01"><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot is-current"></span></div>
   <button class="palette-toggle" type="button" data-palette-toggle>Day mode</button>
 </header>
 
@@ -68,7 +69,11 @@
       </div>
       <div class="key-art-wrap" data-reveal style="--d:200ms">
         <div class="key-art" data-parallax>
-          <img src="assets/yinren-peh.png" alt="Yinren Peh" width="400" height="400" style="object-position:50% 25%">
+          <img src="assets/yinren-peh.png" alt="Yinren Peh" width="400" height="400" style="object-position:50% 25%;view-transition-name:ep06-art">
+        </div>
+        <div class="lower-third" data-reveal style="--d:500ms">
+          <span class="lower-third-name">Yinren Peh</span>
+          <span class="lower-third-role mono">Head of Global Accounts, APAC, MEA &middot; TikTok</span>
         </div>
         <span class="sticker">Episode 06</span>
       </div>
@@ -333,6 +338,8 @@
 </main>
 
 <script src="js/palette-toggle.js" defer></script>
+<script src="js/brand-ident.js" defer></script>
+<script src="js/kinetic-type.js" defer></script>
 <script src="js/episode.js" defer></script>
 <script src="js/episode-06-motion.js" defer></script>
 <script src="js/episode-06-game.js" defer></script>
