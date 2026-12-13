@@ -18,14 +18,26 @@
   background: #0A0A0F; color: #F5F0E8;
 }
 .festival-hero-bg {
-  position: absolute; inset: 0; z-index: -3;
+  position: absolute; inset: 0; z-index: -4;
   background-image: url("../assets/festival-truss-wide.webp");
-  background-size: cover; background-position: center 35%;
-  opacity: .55;
+  background-size: cover; background-position: center 30%;
+  opacity: .8;
 }
 .festival-hero-bg::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, #0A0A0F 0%, rgba(10, 10, 15, .55) 30%, rgba(10, 10, 15, .8) 70%, #0A0A0F 100%);
+  background: linear-gradient(180deg, rgba(10, 10, 15, .65) 0%, rgba(10, 10, 15, .3) 30%, rgba(10, 10, 15, .55) 65%, #0A0A0F 100%);
+}
+.festival-hero-fog {
+  position: absolute; inset: -10% -10% 30% -10%; z-index: -3;
+  background-image: url("../assets/festival-fog.webp");
+  background-size: cover; background-position: center;
+  mix-blend-mode: screen; opacity: .22; pointer-events: none;
+}
+.festival-hero-glow {
+  position: absolute; inset: -20% -20% 10% auto; z-index: -2; width: 70%;
+  background-image: url("../assets/festival-glow.webp");
+  background-size: 100% auto; background-position: center; background-repeat: no-repeat;
+  mix-blend-mode: screen; opacity: .35; pointer-events: none;
 }
 .festival-hero-grain {
   position: absolute; inset: 0; z-index: -1;

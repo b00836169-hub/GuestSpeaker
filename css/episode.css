@@ -21,9 +21,9 @@
 }
 .ep-title {
   margin: 0; font-weight: 800; font-family: var(--display, var(--sans));
-  font-size: clamp(76px, 12vw, 190px); line-height: .82; letter-spacing: -.055em;
+  font-size: clamp(76px, 12vw, 190px); line-height: .82; letter-spacing: -.01em;
 }
-.ep-title .it { letter-spacing: -.03em; color: var(--acc); }
+.ep-title .it { letter-spacing: 0; color: var(--acc); }
 .opener .narrator { max-width: 30ch; }
 .credits { margin: 0; font-size: 16px; line-height: 1.55; color: var(--mute); }
 .credits strong { color: var(--ink); font-weight: 600; }
