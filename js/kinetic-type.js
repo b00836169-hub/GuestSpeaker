@@ -43,9 +43,13 @@
   if (heroH1) {
     heroH1.classList.add('kinetic-host', 'kinetic-onload');
     splitWords(heroH1);
-    var delay = window.__identPlayed ? 1700 : 150;
-    setTimeout(function () {
+    var show = function () {
       requestAnimationFrame(function () { heroH1.classList.add('is-in'); });
-    }, delay);
+    };
+    if (window.__identWillPlay) {
+      window.addEventListener('brand-ident:clearing', show, { once: true });
+    } else {
+      setTimeout(show, 150);
+    }
   }
 })();

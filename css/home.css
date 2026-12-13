@@ -125,6 +125,67 @@
   .portrait { max-width: 260px; }
 }
 
+/* ---------- Lineup: festival poster ----------
+   A fixed-look section, independent of the light/dark palette toggle,
+   the way a festival's own lineup poster doesn't change with the time
+   of day you look at it. Real generated art: the mountain silhouette,
+   a cross-beam accent, fog and grain, layered like the moodboard. */
+.lineup {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(90px, 15vh, 160px) 0 clamp(70px, 10vh, 110px);
+  background: #0A0A0F; color: #F5F0E8;
+}
+.lineup-bg {
+  position: absolute; inset: 0; z-index: -3;
+  background-image: url("../assets/festival-mountain.webp");
+  background-size: cover; background-position: center 75%;
+}
+.lineup-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 15, .55) 0%, rgba(10, 10, 15, .35) 35%, #0A0A0F 92%);
+}
+.lineup-beams {
+  position: absolute; inset: -10% -10% auto -10%; height: 70%; z-index: -2;
+  background-image: url("../assets/festival-beams.webp");
+  background-size: 90% auto; background-position: center top; background-repeat: no-repeat;
+  mix-blend-mode: screen; opacity: .4; pointer-events: none;
+}
+.lineup-grain {
+  position: absolute; inset: 0; z-index: -1;
+  background-image: url("../assets/festival-grain.webp");
+  background-size: 420px; mix-blend-mode: overlay; opacity: .3; pointer-events: none;
+}
+.lineup-head { display: flex; flex-direction: column; gap: 10px; padding: 0 var(--gutter) clamp(32px, 5vw, 56px); }
+.lineup-kicker { color: #FF4D8D; letter-spacing: .16em; }
+.lineup-title {
+  margin: 0; font-family: 'Anton', var(--sans); font-weight: 800;
+  font-size: clamp(44px, 7vw, 100px); line-height: .88; letter-spacing: -.03em;
+}
+.lineup-title .it { font-family: var(--serif); font-weight: 400; font-style: italic; color: #2FE6C4; }
+
+.lineup-list { list-style: none; margin: 0; padding: 0 var(--gutter); }
+.lineup-list li { border-top: 1px solid rgba(245, 240, 232, .16); }
+.lineup-list li:last-child { border-bottom: 1px solid rgba(245, 240, 232, .16); }
+.lineup-list a {
+  display: grid; align-items: baseline; gap: 6px 20px;
+  grid-template-columns: 52px 1fr auto; grid-template-areas: "num name date" "num guest guest";
+  padding: 18px 4px; transition: padding-left .3s var(--ease), opacity .3s;
+}
+.lineup-list a:hover { padding-left: 14px; opacity: .88; }
+.lineup-num { grid-area: num; color: #FF4D8D; font-size: 13px; letter-spacing: .08em; }
+.lineup-name {
+  grid-area: name; font-family: 'Anton', var(--sans); font-weight: 800;
+  font-size: clamp(24px, 3.4vw, 42px); line-height: 1; letter-spacing: -.01em;
+}
+.lineup-name .it { font-family: var(--serif); font-weight: 400; font-style: italic; color: #2FE6C4; }
+.lineup-guest { grid-area: guest; color: rgba(245, 240, 232, .6); font-size: 11px; letter-spacing: .08em; }
+.lineup-date { grid-area: date; color: rgba(245, 240, 232, .55); font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .lineup-list a { grid-template-columns: 36px 1fr; grid-template-areas: "num name" "num guest" "num date"; row-gap: 4px; }
+  .lineup-date { justify-self: start; }
+}
+
 /* ---------- Episodes ---------- */
 
 .episodes { padding: clamp(40px, 8vh, 80px) 0 clamp(88px, 14vh, 150px); scroll-margin-top: 60px; }

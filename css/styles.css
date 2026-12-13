@@ -200,6 +200,17 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
   background: var(--bg); color: var(--ink);
   opacity: 1; transition: opacity .5s var(--ease), transform .6s var(--ease);
 }
+.brand-ident-video {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover;
+  display: none;
+}
+.brand-ident.has-video .brand-ident-video { display: block; }
+.brand-ident.has-video::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 10, 15, .15), rgba(10, 10, 15, .8) 82%);
+}
+.brand-ident.has-video .brand-ident-dot { display: none; }
+.brand-ident-dot, .brand-ident-word, .brand-ident-tag { position: relative; z-index: 2; }
 .brand-ident-dot {
   width: 18px; height: 18px; border-radius: 50%; background: var(--acc);
   transform: scale(0);
