@@ -171,11 +171,20 @@
 }
 .lineup-card { display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s var(--ease); }
 .lineup-card:hover { opacity: .88; transform: translateY(-4px); }
-.lineup-card-photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #15140f; }
-.lineup-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lineup-card-photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 10px; overflow: visible; background: #15140f; }
+.lineup-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
+.lineup-card-badge {
+  position: absolute; z-index: 2; right: -10px; bottom: -10px; width: 38px; height: 38px;
+  border-radius: 50%; overflow: hidden; transform: rotate(-8deg);
+  border: 2px solid var(--bg); box-shadow: 0 6px 14px rgba(0, 0, 0, .5);
+  transition: transform .3s var(--ease);
+}
+.lineup-card:hover .lineup-card-badge { transform: rotate(4deg) scale(1.08); }
+.lineup-card-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 480px) { .lineup-card-badge { width: 30px; height: 30px; right: -6px; bottom: -6px; } }
 .photo-duo img { filter: grayscale(1) contrast(1.12) brightness(.95); }
 .photo-duo::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 10px;
   background: linear-gradient(160deg, #FF4D8D 0%, transparent 55%, #2FE6C4 100%);
   mix-blend-mode: color; opacity: .55;
 }
