@@ -1,0 +1,150 @@
+/* ==========================================================
+   "The Convergence Test": Episode 04 game.
+   An original pitch-deck studio, not any real product's look.
+   Every rule is scoped under #six-pitch so nothing leaks into the page.
+   ========================================================== */
+
+#six-pitch {
+  font-family: var(--sans);
+  color: #1d2226;
+}
+
+#six-pitch .stage {
+  position: relative; width: 100%; max-width: 420px; margin: 0 auto;
+  height: min(680px, 80vh); border-radius: 16px; overflow: hidden;
+  background: #F4F2EE; isolation: isolate;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 80px -30px var(--glow);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+@media (max-width: 480px) { #six-pitch .stage { max-width: 100%; border-radius: 12px; } }
+
+/* ---------- The deck itself ---------- */
+
+#six-pitch .pitch-app { position: absolute; inset: 0; display: flex; flex-direction: column; }
+#six-pitch .pitch-topbar {
+  flex: none; height: 52px; background: #16150f;
+  display: flex; align-items: center; gap: 10px; padding: 0 14px;
+}
+#six-pitch .pitch-logo {
+  flex: 1; color: #f3eee3; font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+}
+#six-pitch .pitch-nav { flex: none; display: flex; gap: 6px; }
+#six-pitch .pitch-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(243, 238, 227, .5); }
+
+#six-pitch .pitch-body {
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 14px; display: flex; flex-direction: column; gap: 12px;
+}
+
+/* Slide cards: the drafted/final deck and quiet filler slides around it */
+
+#six-pitch .slide-card {
+  background: #fff; border-radius: 10px; padding: 14px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
+  display: flex; flex-direction: column; gap: 10px;
+}
+#six-pitch .slide-card.is-draft { border: 1.5px dashed var(--acc); }
+#six-pitch .slide-head { display: flex; gap: 10px; align-items: center; }
+#six-pitch .slide-avatar {
+  flex: none; width: 38px; height: 38px; border-radius: 8px; background: #8b97a3;
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px;
+}
+#six-pitch .slide-id { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#six-pitch .slide-name { font-weight: 700; font-size: 13px; }
+#six-pitch .slide-sub { font-size: 11px; color: #5a6168; }
+#six-pitch .slide-headline { font-weight: 700; font-size: 15px; line-height: 1.35; }
+#six-pitch .slide-text { font-size: 13px; line-height: 1.55; color: #2b3338; }
+#six-pitch .slide-text p { margin: 0 0 6px; }
+#six-pitch .slide-text p:last-child { margin-bottom: 0; }
+#six-pitch .slide-text ul { margin: 4px 0 0; padding-left: 18px; }
+#six-pitch .slide-text li { margin-bottom: 3px; }
+#six-pitch .slide-evidence { color: var(--acc); font-weight: 600; }
+#six-pitch .slide-placeholder { font-size: 13px; color: #8b97a3; font-style: italic; }
+#six-pitch .slide-meta { font-size: 11px; color: #5a6168; }
+#six-pitch .slide-actions { display: flex; border-top: 1px solid #e9e5df; padding-top: 8px; gap: 4px; }
+#six-pitch .slide-action { flex: 1; text-align: center; font-size: 11px; font-weight: 600; color: #5a6168; padding: 6px 2px; border-radius: 6px; }
+
+#six-pitch .filler-card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); display: flex; gap: 10px; align-items: center; opacity: .55; }
+#six-pitch .filler-avatar { flex: none; width: 34px; height: 34px; border-radius: 8px; background: #dcdfe1; }
+#six-pitch .filler-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+#six-pitch .filler-line { height: 7px; border-radius: 4px; background: #e4e6e8; }
+#six-pitch .filler-line.w60 { width: 60%; }
+#six-pitch .filler-line.w40 { width: 40%; }
+
+/* ---------- Decision modal ---------- */
+
+#six-pitch .decision {
+  position: absolute; inset: 0; z-index: 5;
+  background: rgba(13, 15, 20, .55);
+  display: grid; place-items: center; padding: 16px;
+}
+#six-pitch .decision[hidden] { display: none !important; }
+#six-pitch .decision-card {
+  width: 100%; max-width: 340px; background: #fff; border-radius: 14px; padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .45);
+  animation: six-rise .45s var(--ease) both;
+}
+#six-pitch .decision-step { color: var(--acc); letter-spacing: .1em; }
+#six-pitch .decision-q { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+#six-pitch .decision-options { display: flex; flex-direction: column; gap: 10px; }
+#six-pitch .decision-option {
+  text-align: left; border: 1.5px solid #d8dde1; border-radius: 10px; padding: 12px 14px;
+  background: #fff; cursor: pointer; font-family: var(--sans);
+  transition: border-color .15s, background .15s;
+}
+#six-pitch .decision-option:hover, #six-pitch .decision-option:focus-visible { border-color: var(--acc); background: #f6efe9; outline: none; }
+#six-pitch .decision-option-label {
+  display: block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #8b97a3; margin-bottom: 4px;
+}
+#six-pitch .decision-option-text { font-size: 13px; line-height: 1.45; color: #1d2226; }
+
+@keyframes six-rise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- Cover / end screens ---------- */
+
+#six-pitch .screen {
+  position: absolute; inset: 0; z-index: 6; overflow-y: auto;
+  padding: clamp(20px, 5vw, 36px); display: grid;
+  background: #F4F2EE;
+}
+#six-pitch .screen[hidden] { display: none !important; }
+#six-pitch .cover, #six-pitch .end {
+  align-self: center; margin: 0 auto; width: 100%; max-width: 360px;
+  display: grid; gap: 14px; text-align: left;
+  animation: six-rise .6s var(--ease) both;
+}
+#six-pitch .eyebrow { font-size: 11px; color: #5a6168; display: flex; gap: 10px; align-items: center; }
+#six-pitch .eyebrow i { width: 24px; height: 1px; background: var(--acc); display: inline-block; }
+#six-pitch .logo { margin: 0; font-weight: 800; font-size: clamp(34px, 8vw, 52px); line-height: .95; letter-spacing: -.03em; color: #1d2226; }
+#six-pitch .logo .it { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--acc); }
+#six-pitch .lede { margin: 0; color: #444b50; font-size: 14px; line-height: 1.5; max-width: 38ch; }
+#six-pitch .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#six-pitch .btn {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--acc); color: #fff; font-family: var(--sans); font-weight: 600; font-size: 15px;
+  padding: 12px 20px 12px 16px; transition: background .2s;
+}
+#six-pitch .btn:hover { background: var(--acc-hover); }
+#six-pitch .btn.ghost { background: transparent; color: #1d2226; box-shadow: inset 0 0 0 1.5px #d8dde1; }
+#six-pitch .btn.ghost:hover { background: #ebebeb; }
+#six-pitch .tri { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+#six-pitch .stat { font-size: 11px; color: #5a6168; font-family: var(--mono); }
+#six-pitch .six-disclaimer { font-size: 10px; color: #8b97a3; letter-spacing: .03em; margin: 0; }
+
+/* Client reaction panel on the end screen */
+
+#six-pitch .ai-panel { border: 1px solid #d8dde1; border-radius: 12px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+#six-pitch .ai-panel-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--acc); text-transform: uppercase; }
+#six-pitch .ai-panel-text { font-size: 13px; line-height: 1.5; color: #2b3338; margin: 0; }
+#six-pitch .ai-panel-source { font-size: 11px; color: #5a6168; border-top: 1px dashed #d8dde1; padding-top: 8px; margin: 0; }
+#six-pitch .score-row { display: flex; align-items: center; gap: 8px; }
+#six-pitch .score-meter { display: flex; gap: 4px; }
+#six-pitch .score-dot { width: 9px; height: 9px; border-radius: 50%; background: #d8dde1; }
+#six-pitch .score-dot.is-on { background: var(--acc); }
+#six-pitch .score-label { font-size: 11px; color: #5a6168; font-family: var(--mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  #six-pitch .decision-card, #six-pitch .cover, #six-pitch .end { animation: none; }
+}
