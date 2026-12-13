@@ -5,70 +5,58 @@
 
 .site-nav { display: flex; gap: clamp(12px, 3vw, 28px); }
 
-/* ---------- Hero: scroll-scrubbed trailer ----------
-   The section is tall; the stage sticks while you scroll through it.
-   js/home.js maps scroll progress (0 to 1) onto the frame, captions and
-   timeline. Set the length with style="--hero-len:500vh". */
+/* ---------- Festival hero ----------
+   A fixed night look, independent of the day/night toggle, same
+   reasoning as the lineup poster below it: an event's own opening
+   page doesn't change with the time of day you look at it. */
 
-.hero { position: relative; height: var(--hero-len, 500vh); }
-/* No background of its own: the title sits on the page colour and uses the
-   page's ink colour (see the cream-ink notes in styles.css). */
-.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-
-.hero-title {
-  position: absolute; left: clamp(16px, 4vw, 48px); right: clamp(16px, 4vw, 48px); top: 76px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px;
+.festival-hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(110px, 18vh, 170px) var(--gutter) clamp(70px, 10vh, 100px);
+  overflow: hidden; isolation: isolate;
+  background: #0A0A0F; color: #F5F0E8;
 }
+.festival-hero-bg {
+  position: absolute; inset: 0; z-index: -3;
+  background-image: url("../assets/festival-truss-wide.webp");
+  background-size: cover; background-position: center 35%;
+  opacity: .55;
+}
+.festival-hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0A0A0F 0%, rgba(10, 10, 15, .55) 30%, rgba(10, 10, 15, .8) 70%, #0A0A0F 100%);
+}
+.festival-hero-grain {
+  position: absolute; inset: 0; z-index: -1;
+  background-image: url("../assets/festival-grain.webp");
+  background-size: 420px; mix-blend-mode: overlay; opacity: .25; pointer-events: none;
+}
+.festival-hero-inner {
+  max-width: 1240px; margin: 0 auto; width: 100%;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.festival-hero-kicker { color: #FF4D8D; letter-spacing: .18em; }
 .hero-title h1 {
   margin: 0; font-weight: 800; font-family: var(--display, var(--sans));
-  font-size: clamp(40px, 7vw, 124px); line-height: .86; letter-spacing: -.045em;
+  font-size: clamp(40px, 8vw, 128px); line-height: .86; letter-spacing: -.045em;
 }
-.hero-title h1 .it { letter-spacing: -.02em; color: var(--acc); }
-.hero-meta { display: flex; flex-direction: column; gap: 4px; color: var(--mute); padding-bottom: 8px; }
-
-/* Starts as a framed panel under the title, grows to full screen. */
-.hero-frame {
-  position: absolute; inset: 0; background: #15140f; color: #fff;
-  clip-path: inset(30vh 4vw 5vh 4vw round 12px); will-change: clip-path;
+.hero-title h1 .it { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.02em; color: #2FE6C4; }
+.festival-hero-tag {
+  margin: 4px 0 0; max-width: 48ch; font-family: var(--serif);
+  font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: rgba(245, 240, 232, .8);
 }
-.hero-still { position: absolute; inset: 0; will-change: transform; transform: scale(1.12); }
-.hero-still img, .hero-still video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block;
+.festival-hero-dates { color: rgba(245, 240, 232, .55); letter-spacing: .1em; font-size: 12px; }
+.festival-hero .btn-row { margin-top: 10px; }
+.festival-hero-scroll {
+  position: absolute; left: var(--gutter); bottom: 28px;
+  color: rgba(245, 240, 232, .45); letter-spacing: .14em; font-size: 11px;
 }
-.hero-shade {
-  position: absolute; inset: 0;
-  background: linear-gradient(rgba(10, 10, 8, .25), rgba(10, 10, 8, .35) 40%, rgba(10, 10, 8, .9));
-}
-
-.hero-caps {
-  position: absolute; left: clamp(20px, 6vw, 88px); right: clamp(20px, 6vw, 88px);
-  bottom: clamp(110px, 16vh, 150px); display: grid;
-}
-.hero-cap {
-  grid-area: 1 / 1; margin: 0; opacity: 0; font-family: var(--display, var(--sans));
-  font-weight: 800; font-size: clamp(34px, 6vw, 92px); line-height: .95; letter-spacing: -.035em; text-wrap: balance;
-}
-.hero-cap:first-child { opacity: 1; }
-.hero-cap .is-acc { color: var(--acc); }
-.hero-cap .is-pop { color: var(--pop); }
-.hero-cap.is-serif {
-  font-family: var(--serif); font-weight: 400; font-style: italic;
-  font-size: clamp(40px, 7vw, 108px); letter-spacing: -.02em;
-}
-
-.hero-player {
-  position: absolute; left: clamp(20px, 6vw, 88px); right: clamp(20px, 6vw, 88px);
-  bottom: clamp(36px, 6vh, 56px); display: flex; flex-direction: column; gap: 14px;
-}
-.hero-track { position: relative; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .18); }
-.hero-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 4px; background: var(--acc); }
-.hero-knob {
-  position: absolute; top: 50%; left: 0%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
-  border-radius: 50%; background: #fff;
-}
-.hero-time { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; color: rgba(255, 255, 255, .75); }
-.hero-time strong { color: #fff; font-weight: 400; }
-.hero-cue { transition: opacity .3s; }
+/* Buttons here stay legible even in golden-hour mode, since the hero
+   itself never switches to the light palette. */
+.festival-hero .btn-primary { background: #FF4D8D; color: #0A0A0F; }
+.festival-hero .btn-outline { border-color: #F5F0E8; color: #F5F0E8; }
+.festival-hero .btn-outline:hover { background: #F5F0E8; color: #0A0A0F; }
 
 /* ---------- Ticker ---------- */
 
@@ -158,117 +146,93 @@
 }
 .lineup-title .it { font-family: var(--serif); font-weight: 400; font-style: italic; color: #2FE6C4; }
 
-.lineup-list { list-style: none; margin: 0; padding: 0 var(--gutter); }
-.lineup-list li { border-top: 1px solid rgba(245, 240, 232, .16); }
-.lineup-list li:last-child { border-bottom: 1px solid rgba(245, 240, 232, .16); }
-.lineup-list a {
-  display: grid; align-items: center; gap: 6px 20px;
-  grid-template-columns: 56px 1fr auto; grid-template-areas: "num name date" "num guest guest";
-  padding: 18px 4px; transition: padding-left .3s var(--ease), opacity .3s;
+/* Portrait grid, Cercle-lineup-style: a real photo (duotoned, never a
+   scraped festival photo) with the episode's day, title and guest
+   underneath. .photo-duo is the reusable duotone treatment for every
+   real, named-person photo on the site — grayscale plus a brand-colour
+   tint, so we never need to generate a photoreal image of a real person. */
+.lineup-grid {
+  list-style: none; margin: 0; padding: 0 var(--gutter);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: clamp(20px, 3vw, 32px);
 }
-.lineup-list a:hover { padding-left: 14px; opacity: .88; }
-.lineup-num {
-  grid-area: num; width: 56px; height: 56px; border-radius: 10px;
-  overflow: hidden; box-shadow: 0 0 0 1px rgba(245, 240, 232, .14);
+.lineup-card { display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s var(--ease); }
+.lineup-card:hover { opacity: .88; transform: translateY(-4px); }
+.lineup-card-photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #15140f; }
+.lineup-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-duo img { filter: grayscale(1) contrast(1.12) brightness(.95); }
+.photo-duo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(160deg, #FF4D8D 0%, transparent 55%, #2FE6C4 100%);
+  mix-blend-mode: color; opacity: .55;
 }
-.lineup-num img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.lineup-name {
-  grid-area: name; font-family: 'Anton', var(--sans); font-weight: 800;
-  font-size: clamp(24px, 3.4vw, 42px); line-height: 1; letter-spacing: -.01em;
+.lineup-card-day { color: #FF4D8D; letter-spacing: .1em; font-size: 11px; }
+.lineup-card-name {
+  font-family: 'Anton', var(--sans); font-weight: 800;
+  font-size: clamp(19px, 2.2vw, 25px); line-height: 1.05; letter-spacing: -.01em;
 }
-.lineup-name .it { font-family: var(--serif); font-weight: 400; font-style: italic; color: #2FE6C4; }
-.lineup-guest { grid-area: guest; color: rgba(245, 240, 232, .6); font-size: 11px; letter-spacing: .08em; }
-.lineup-date { grid-area: date; color: rgba(245, 240, 232, .55); font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+.lineup-card-name .it { font-family: var(--serif); font-weight: 400; font-style: italic; color: #2FE6C4; }
+.lineup-card-guest { color: rgba(245, 240, 232, .55); font-size: 11px; letter-spacing: .04em; }
 
-@media (max-width: 640px) {
-  .lineup-list a { grid-template-columns: 40px 1fr; grid-template-areas: "num name" "num guest" "num date"; row-gap: 4px; }
-  .lineup-num { width: 40px; height: 40px; border-radius: 8px; align-self: start; }
-  .lineup-date { justify-self: start; }
-}
+/* ---------- Showdown: the episodes as festival event cards ---------- */
 
-/* ---------- Episodes ---------- */
+.showdown { padding: clamp(60px, 10vh, 110px) 0 clamp(90px, 14vh, 150px); scroll-margin-top: 60px; }
+.showdown > .wrap { padding: 0 var(--gutter); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 56px); }
+.showdown-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; }
+.showdown-title { margin: 0; font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(48px, 8vw, 110px); line-height: .86; letter-spacing: -.045em; }
+.showdown-title .it { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--acc); }
+.showdown-head .narrator { max-width: 32ch; line-height: 1.3; color: var(--mute); }
 
-.episodes { padding: clamp(40px, 8vh, 80px) 0 clamp(88px, 14vh, 150px); scroll-margin-top: 60px; }
-.episodes > .wrap {
-  padding: 0 var(--gutter); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 56px);
+.showdown-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
 }
-.episodes-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; }
-.episodes-title { margin: 0; font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(64px, 12vw, 184px); line-height: .82; letter-spacing: -.05em; }
-.episodes-head .narrator { max-width: 24ch; line-height: 1.25; color: var(--mute); }
+.showdown-card {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  aspect-ratio: 3 / 4; border-radius: var(--photo-radius); overflow: hidden;
+  background: #15140f; transition: transform .4s var(--ease);
+}
+.showdown-card:hover { transform: translateY(-6px); }
+.showdown-card-media { position: absolute; inset: 0; display: block; }
+.showdown-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.showdown-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 10, 10, .1) 30%, rgba(10, 10, 10, .92) 100%);
+}
+.showdown-date {
+  position: relative; z-index: 1; align-self: flex-start; margin: 16px;
+  display: flex; flex-direction: column; align-items: center; line-height: 1;
+  background: #F5F0E8; color: #16150f; border-radius: 8px; padding: 8px 12px;
+  font-family: var(--mono); font-weight: 700;
+}
+.showdown-date span { font-size: 10px; letter-spacing: .1em; }
+.showdown-date strong { font-size: 20px; letter-spacing: -.02em; }
+.showdown-copy { position: relative; z-index: 1; padding: 0 18px 20px; display: flex; flex-direction: column; gap: 6px; color: #fff; }
+.showdown-ep { color: #FF4D8D; letter-spacing: .1em; font-size: 11px; }
+.showdown-h3 {
+  font-family: var(--display, var(--sans)); font-weight: 800;
+  font-size: clamp(22px, 2.4vw, 30px); line-height: 1.02; letter-spacing: -.02em;
+}
+.showdown-h3 .it, .showdown-h3.it { font-family: var(--serif); font-weight: 400; font-style: italic; }
+.showdown-guest { margin: 0; font-size: 13px; color: rgba(255, 255, 255, .65); }
+.showdown-card.is-soon { border: 1.5px dashed rgba(255, 255, 255, .25); background: transparent; }
+.showdown-soon-copy { color: rgba(255, 255, 255, .5); }
 
-.thumb {
-  position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--photo-radius); overflow: hidden;
-  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 14px), #15140f;
-}
-.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
-.thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .65)); }
-.thumb-num {
-  position: absolute; z-index: 1; left: 16px; bottom: 10px;
-  font-weight: 800; line-height: .8; letter-spacing: -.04em;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .6);
-}
+/* ---------- Companies ---------- */
 
-.feature {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: clamp(24px, 4vw, 56px); align-items: center;
-  background: var(--card); border-radius: var(--photo-radius); padding: clamp(14px, 2vw, 22px);
+.companies { padding: clamp(60px, 10vh, 110px) var(--gutter); scroll-margin-top: 60px; }
+.companies .wrap { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
+.companies-title {
+  margin: 0; max-width: 20ch; font-weight: 800; font-family: var(--display, var(--sans));
+  font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -.03em;
 }
-/* Image is 80% of its column: 20% smaller than the full column. */
-.feature .thumb { width: 80%; transition: opacity .3s; }
-.feature .thumb:hover { opacity: .92; }
-.feature .thumb-num { font-size: clamp(64px, 8vw, 120px); }
-.feature-badge {
-  position: absolute; z-index: 1; right: 16px; top: 16px; transform: rotate(-5deg);
-  background: var(--pop); color: #16150f; font-weight: 800; font-size: 13px; letter-spacing: .02em;
-  padding: 7px 12px; border-radius: 999px; white-space: nowrap;
-}
-.feature-copy {
-  display: flex; flex-direction: column; gap: 20px;
-  padding: clamp(4px, 1vw, 12px) clamp(4px, 1.5vw, 20px) clamp(8px, 1.5vw, 20px) 0;
-}
-.feature-kicker { color: var(--acc); }
-.credits { margin: 0; font-size: 16px; line-height: 1.55; color: var(--mute); }
-.credits strong { color: var(--ink); font-weight: 600; }
-.feature-copy h3 { margin: 0; font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(48px, 6vw, 88px); line-height: .88; letter-spacing: -.045em; }
-
-.rail-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.rail-title { font-weight: 800; font-size: 22px; letter-spacing: -.02em; white-space: nowrap; }
-.rail-btns { display: flex; gap: 8px; }
-.rail-btn {
-  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ink);
-  background: transparent; color: var(--ink); font-size: 18px; cursor: pointer;
-  transition: background .2s, color .2s;
-}
-.rail-btn:hover { background: var(--ink); color: var(--bg); }
-
-/* Side padding lines the first card up with the 1240px content column. */
-.rail {
-  --rail-pad: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter)));
-  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--rail-pad); scrollbar-width: none;
-  padding: 24px var(--rail-pad) 8px;
-}
-.rail::-webkit-scrollbar { display: none; }
-.rail-item { flex: none; width: clamp(208px, 20.8vw, 272px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
-a.rail-item { transition: transform .5s var(--ease); }
-a.rail-item:hover { transform: translateY(-6px); }
-.rail-item .thumb { outline: 3px solid var(--acc); outline-offset: 3px; }
-.rail-item .thumb::after { background: linear-gradient(transparent 40%, rgba(0, 0, 0, .7)); }
-.rail-item .thumb-num { left: 12px; bottom: 6px; font-size: 58px; letter-spacing: 0; }
-.rail-watch {
-  position: absolute; z-index: 1; right: 10px; top: 10px;
-  background: var(--acc); color: var(--onacc); font-size: 10px; padding: 4px 8px; border-radius: 999px;
-}
-.rail-name { font-weight: 800; font-family: var(--display, var(--sans)); font-size: 22px; letter-spacing: -.02em; }
-.rail-date { color: var(--mute); }
-
-.soon-box {
-  position: relative; aspect-ratio: 16 / 10; border-radius: var(--photo-radius); border: 1.5px dashed var(--line);
-  display: flex; align-items: flex-start; justify-content: flex-end; padding: 14px 16px;
-}
-.soon-box .it { font-size: 22px; color: var(--mute); }
-.soon-box .thumb-num { left: 12px; bottom: 6px; font-size: 58px; letter-spacing: 0; -webkit-text-stroke-color: var(--line); }
-.is-soon .rail-name { color: var(--mute); }
+.companies-title .it { color: var(--acc); font-family: var(--serif); font-weight: 400; font-style: italic; }
+.companies-grid { list-style: none; margin: 0; padding: 0; }
+.companies-grid li { display: flex; align-items: baseline; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+.companies-grid li:last-child { border-bottom: 1px solid var(--line); }
+.companies-num { color: var(--mute); font-size: 13px; }
+.companies-name { font-family: var(--display, var(--sans)); font-weight: 800; font-size: clamp(22px, 3.4vw, 38px); letter-spacing: -.02em; }
+.companies-name .it { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--acc); }
 
 /* ---------- Footer ---------- */
 /* Midnight Reel keeps its fixed dark panel. Cream & ink puts the
@@ -280,33 +244,6 @@ html[data-palette="cream-ink"] .site-footer { background: var(--bg); color: var(
 .footer-line { margin: 0; font-weight: 800; font-family: var(--display, var(--sans)); font-size: clamp(48px, 9vw, 140px); line-height: .86; letter-spacing: -.045em; }
 .footer-line .it { color: var(--pop); }
 .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; opacity: .75; }
-
-/* ---------- Festival hero treatment ----------
-   Real photographed/generated glow and grain, layered onto the
-   existing trailer stage. No markup changes: both are pseudo-elements,
-   so every other palette keeps the plain hero exactly as it was.
-   Order bottom to top stays: photo, glow, dark scrim, captions. */
-
-html[data-palette="night-valley"] .hero-still::after,
-html[data-palette="golden-hour"] .hero-still::after {
-  content: "";
-  position: absolute; inset: 0;
-  background-image: url("../assets/festival-glow.webp");
-  background-size: 65% auto; background-position: 88% 12%; background-repeat: no-repeat;
-  pointer-events: none;
-}
-html[data-palette="night-valley"] .hero-still::after { mix-blend-mode: screen; opacity: .5; }
-html[data-palette="golden-hour"] .hero-still::after { mix-blend-mode: multiply; opacity: .18; }
-
-html[data-palette="night-valley"] .hero-frame::after,
-html[data-palette="golden-hour"] .hero-frame::after {
-  content: "";
-  position: absolute; inset: 0;
-  background-image: url("../assets/festival-grain.webp");
-  background-size: 420px; pointer-events: none;
-}
-html[data-palette="night-valley"] .hero-frame::after { mix-blend-mode: overlay; opacity: .4; }
-html[data-palette="golden-hour"] .hero-frame::after { mix-blend-mode: overlay; opacity: .12; }
 
 /* Footer picks up a thin, dimmed truss/rig divider along its top edge. */
 html[data-palette="night-valley"] .site-footer,

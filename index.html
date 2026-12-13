@@ -37,8 +37,9 @@
 <header class="site-header">
   <a class="brand" href="#top"><span class="brand-dot"></span>My Semester, in Scenes</a>
   <nav class="site-nav mono">
+    <a class="hover-acc" href="#lineup">Lineup</a>
+    <a class="hover-acc" href="#episodes">Showdown</a>
     <a class="hover-acc" href="#about">Narrator</a>
-    <a class="hover-acc" href="#episodes">Episodes</a>
   </nav>
   <div class="season-dots" aria-hidden="true" title="Season 01"><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span><span class="season-dot"></span></div>
   <button class="palette-toggle" type="button" data-palette-toggle>Day mode</button>
@@ -46,46 +47,33 @@
 
 <main>
 
-  <!-- ===== HERO: scroll-scrubbed trailer.
-       To use a video: add data-video="assets/your-trailer.mp4" to the section.
-       Export it with a keyframe on every frame (ffmpeg -g 1) so scrubbing is smooth. ===== -->
-  <section class="hero" id="top" data-hero style="--hero-len:500vh">
-    <div class="hero-stage">
+  <!-- ===== FESTIVAL HERO: a fixed night look, independent of the
+       day/night toggle, same as the lineup poster below it.
+       To add a looping backdrop video later: give this section
+       data-video="assets/hero-loop.mp4" and wire it in js/home.js. ===== -->
+  <section class="festival-hero" id="top">
+    <div class="festival-hero-bg" aria-hidden="true"></div>
+    <div class="festival-hero-grain" aria-hidden="true"></div>
+    <div class="festival-hero-inner">
+      <span class="mono festival-hero-kicker" data-reveal>ESSEC Digital Platforms &middot; Season 01</span>
       <div class="hero-title" data-hero-title>
         <h1>My Semester, <span class="it">in Scenes</span></h1>
-        <div class="hero-meta mono"><span>Season 01 · Fall 2026</span><span>Digital Platforms · ESSEC</span></div>
       </div>
-
-      <div class="hero-frame" data-hero-frame>
-        <div class="hero-still" data-hero-still>
-          <img src="assets/ep01-key-art.jpg" alt="The LaunchLab team presenting to the class at ESSEC" width="2048" height="1536">
-        </div>
-        <div class="hero-shade"></div>
-
-        <div class="hero-caps">
-          <p class="hero-cap" data-cue="-1,0.15" style="max-width:13ch"><span class="it is-acc">Suditi</span> presents</p>
-          <p class="hero-cap" data-cue="0.2,0.35" style="max-width:14ch">A semester, told in <span class="it">episodes</span></p>
-          <p class="hero-cap" data-cue="0.4,0.55" style="max-width:15ch">Every guest speaker is a new <span class="it">episode</span></p>
-          <p class="hero-cap" data-cue="0.6,0.75" style="max-width:14ch">Season 1. <span class="it is-pop">Now streaming.</span></p>
-          <p class="hero-cap is-serif" data-cue="0.81,2">Scroll to begin</p>
-        </div>
-
-        <div class="hero-player mono">
-          <div class="hero-track"><div class="hero-bar" data-hero-bar></div><div class="hero-knob" data-hero-knob></div></div>
-          <div class="hero-time">
-            <span><strong>S01 · Trailer</strong>  ·  <span data-hero-tc>00:00 / 00:15</span></span>
-            <span class="hero-cue" data-hero-cue>Scroll to play ↓</span>
-          </div>
-        </div>
+      <p class="festival-hero-tag" data-reveal style="--d:140ms">A six-day showdown. Six guest speakers, six companies, one semester told like a festival.</p>
+      <div class="festival-hero-dates mono" data-reveal style="--d:220ms">9 OCT&ndash;4 DEC 2026 &middot; ESSEC BUSINESS SCHOOL, SINGAPORE</div>
+      <div class="btn-row" data-reveal style="--d:300ms">
+        <a class="btn btn-primary" href="#lineup">View the lineup</a>
+        <a class="btn btn-outline" href="#companies">Meet the companies</a>
       </div>
     </div>
+    <span class="festival-hero-scroll mono" aria-hidden="true">Scroll ↓</span>
   </section>
 
   <!-- ===== TICKER ===== -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" data-ticker>
-      <span>Now streaming</span><span>Season 01</span><span>My Semester, in Scenes</span><span>New episode: The Feed You Choose</span>
-      <span>Now streaming</span><span>Season 01</span><span>My Semester, in Scenes</span><span>New episode: The Feed You Choose</span>
+      <span>Now streaming</span><span>Season 01</span><span>Six-day showdown</span><span>New episode: The Feed You Choose</span>
+      <span>Now streaming</span><span>Season 01</span><span>Six-day showdown</span><span>New episode: The Feed You Choose</span>
     </div>
   </div>
 
@@ -99,146 +87,139 @@
         <span class="mono lineup-kicker" data-reveal>Season 01 &middot; Full lineup</span>
         <h2 class="lineup-title" data-reveal>The <span class="it">lineup</span></h2>
       </div>
-      <ol class="lineup-list">
-        <li data-reveal style="--d:0ms"><a href="episode-01-vibe-coding.html">
-          <span class="lineup-num"><img src="assets/neon-01.webp" alt="Episode 01" loading="lazy"></span>
-          <span class="lineup-name">Vibe <span class="it">Coding</span></span>
-          <span class="lineup-guest mono">Rishabh, Nirvan &amp; Yibo</span>
-          <span class="lineup-date mono">9 Oct</span>
+      <ol class="lineup-grid">
+        <li data-reveal style="--d:0ms"><a class="lineup-card" href="episode-01-vibe-coding.html">
+          <span class="lineup-card-photo photo-duo"><img src="assets/ep01-key-art.jpg" alt="" loading="lazy" style="object-position:50% 35%"></span>
+          <span class="lineup-card-day mono">Day 01 &middot; 9 Oct</span>
+          <span class="lineup-card-name">Vibe <span class="it">Coding</span></span>
+          <span class="lineup-card-guest mono">Rishabh, Nirvan &amp; Yibo</span>
         </a></li>
-        <li data-reveal style="--d:60ms"><a href="episode-02-virtual-team.html">
-          <span class="lineup-num"><img src="assets/neon-02.webp" alt="Episode 02" loading="lazy"></span>
-          <span class="lineup-name">The Virtual <span class="it">Team</span></span>
-          <span class="lineup-guest mono">Nick Goh</span>
-          <span class="lineup-date mono">30 Oct</span>
+        <li data-reveal style="--d:60ms"><a class="lineup-card" href="episode-02-virtual-team.html">
+          <span class="lineup-card-photo photo-duo"><img src="assets/nick-goh.jpg" alt="" loading="lazy" style="object-position:50% 20%"></span>
+          <span class="lineup-card-day mono">Day 02 &middot; 30 Oct</span>
+          <span class="lineup-card-name">The Virtual <span class="it">Team</span></span>
+          <span class="lineup-card-guest mono">Nick Goh &middot; Inspiro Consulting</span>
         </a></li>
-        <li data-reveal style="--d:120ms"><a href="episode-03-seo-to-geo.html">
-          <span class="lineup-num"><img src="assets/neon-03.webp" alt="Episode 03" loading="lazy"></span>
-          <span class="lineup-name">SEO to <span class="it">GEO</span></span>
-          <span class="lineup-guest mono">Cindy Leong &middot; LinkedIn</span>
-          <span class="lineup-date mono">13 Nov</span>
+        <li data-reveal style="--d:120ms"><a class="lineup-card" href="episode-03-seo-to-geo.html">
+          <span class="lineup-card-photo photo-duo"><img src="assets/cindy-leong.png" alt="" loading="lazy" style="object-position:50% 15%"></span>
+          <span class="lineup-card-day mono">Day 03 &middot; 13 Nov</span>
+          <span class="lineup-card-name">SEO to <span class="it">GEO</span></span>
+          <span class="lineup-card-guest mono">Cindy Leong &middot; LinkedIn</span>
         </a></li>
-        <li data-reveal style="--d:180ms"><a href="episode-04-six-ideas.html">
-          <span class="lineup-num"><img src="assets/neon-04.webp" alt="Episode 04" loading="lazy"></span>
-          <span class="lineup-name">Six <span class="it">Ideas</span></span>
-          <span class="lineup-guest mono">Vitaliy Nechaev &middot; Cape.io</span>
-          <span class="lineup-date mono">4 Dec</span>
+        <li data-reveal style="--d:180ms"><a class="lineup-card" href="episode-04-six-ideas.html">
+          <span class="lineup-card-photo photo-duo"><img src="assets/vitaliy-nechaev.png" alt="" loading="lazy" style="object-position:50% 15%"></span>
+          <span class="lineup-card-day mono">Day 04 &middot; 4 Dec</span>
+          <span class="lineup-card-name">Six <span class="it">Ideas</span></span>
+          <span class="lineup-card-guest mono">Vitaliy Nechaev &middot; Cape.io</span>
         </a></li>
-        <li data-reveal style="--d:240ms"><a href="episode-05-new-targeting.html">
-          <span class="lineup-num"><img src="assets/neon-05.webp" alt="Episode 05" loading="lazy"></span>
-          <span class="lineup-name">New <span class="it">Targeting</span></span>
-          <span class="lineup-guest mono">Melissa Yik &amp; Shiva Grover &middot; M&amp;C Saatchi</span>
-          <span class="lineup-date mono">4 Dec</span>
+        <li data-reveal style="--d:240ms"><a class="lineup-card" href="episode-05-new-targeting.html">
+          <span class="lineup-card-photo photo-duo"><img src="assets/melissa-yik.png" alt="" loading="lazy" style="object-position:50% 10%"></span>
+          <span class="lineup-card-day mono">Day 05 &middot; 4 Dec</span>
+          <span class="lineup-card-name">New <span class="it">Targeting</span></span>
+          <span class="lineup-card-guest mono">Melissa Yik &amp; Shiva Grover &middot; M&amp;C Saatchi</span>
         </a></li>
-        <li data-reveal style="--d:300ms"><a href="episode-06-the-feed-you-choose.html">
-          <span class="lineup-num"><img src="assets/neon-06.webp" alt="Episode 06" loading="lazy"></span>
-          <span class="lineup-name">The Feed You <span class="it">Choose</span></span>
-          <span class="lineup-guest mono">Yinren Peh &middot; TikTok</span>
-          <span class="lineup-date mono">4 Dec</span>
+        <li data-reveal style="--d:300ms"><a class="lineup-card" href="episode-06-the-feed-you-choose.html">
+          <span class="lineup-card-photo photo-duo"><img src="assets/yinren-peh.png" alt="" loading="lazy" style="object-position:50% 15%"></span>
+          <span class="lineup-card-day mono">Day 06 &middot; 4 Dec</span>
+          <span class="lineup-card-name">The Feed You <span class="it">Choose</span></span>
+          <span class="lineup-card-guest mono">Yinren Peh &middot; TikTok</span>
         </a></li>
       </ol>
     </div>
   </section>
 
-  <!-- ===== EPISODES ===== -->
-  <section class="episodes" id="episodes">
+  <!-- ===== SHOWDOWN: the six episodes, as festival event cards ===== -->
+  <section class="showdown" id="episodes">
     <div class="wrap">
       <div class="rule-row mono">
-        <span data-reveal>Season 01 · Now streaming</span><span class="muted" data-reveal>p. 02</span>
+        <span data-reveal>Season 01 · Six-day showdown</span><span class="muted" data-reveal>p. 02</span>
       </div>
-      <div class="episodes-head">
-        <h2 class="episodes-title" data-reveal>Episodes</h2>
-        <p class="narrator" data-reveal style="--d:140ms">“One speaker, one episode. Pick one and I will take it from there.”</p>
+      <div class="showdown-head">
+        <h2 class="showdown-title" data-reveal>The <span class="it">Showdown</span></h2>
+        <p class="narrator" data-reveal style="--d:140ms">Six days. Six guest speakers. Pick a day and I'll take it from there.</p>
       </div>
 
-      <!-- Featured episode: point it at the newest episode file. -->
-      <article class="feature" data-reveal>
-        <a class="thumb" href="episode-06-the-feed-you-choose.html">
-          <img src="assets/yinren-peh.png" alt="Episode 06 key art" width="400" height="400" loading="lazy" style="object-position:50% 20%">
-          <span class="thumb-num" aria-hidden="true">06</span>
-          <span class="feature-badge">New episode</span>
+      <div class="showdown-grid">
+        <a class="showdown-card" href="episode-01-vibe-coding.html" data-reveal style="--d:0ms">
+          <span class="showdown-card-media"><img src="assets/ep01-key-art.jpg" alt="" loading="lazy" style="view-transition-name:ep01-art"></span>
+          <span class="showdown-date"><span>OCT</span><strong>09</strong></span>
+          <span class="showdown-copy">
+            <span class="showdown-ep mono">Day 01 &middot; New episode</span>
+            <span class="showdown-h3">Vibe <span class="it">Coding</span></span>
+            <span class="showdown-guest">Rishabh, Nirvan &amp; Yibo &middot; The LaunchLab</span>
+          </span>
         </a>
-        <div class="feature-copy">
-          <span class="mono feature-kicker">S01 · E06 · 4 Dec 2026</span>
-          <h3>The Feed You <span class="it">Choose</span></h3>
-          <p class="credits"><strong>Guest star</strong> Yinren Peh, Head of Global Accounts, APAC, Middle East and Africa at TikTok</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="episode-06-the-feed-you-choose.html"><span class="play-icon"></span>Watch episode</a>
-            <a class="btn btn-outline" href="episode-06-the-feed-you-choose.html#notes">Read my notes</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="rail-head">
-        <span class="rail-title">All episodes</span>
-        <div class="rail-btns">
-          <button class="rail-btn" type="button" aria-label="Previous" data-rail="-1">←</button>
-          <button class="rail-btn" type="button" aria-label="Next" data-rail="1">→</button>
+        <a class="showdown-card" href="episode-02-virtual-team.html" data-reveal style="--d:60ms">
+          <span class="showdown-card-media"><img src="assets/ep02-group-photo.jpg" alt="" loading="lazy" style="object-position:50% 62%;view-transition-name:ep02-art"></span>
+          <span class="showdown-date"><span>OCT</span><strong>30</strong></span>
+          <span class="showdown-copy">
+            <span class="showdown-ep mono">Day 02</span>
+            <span class="showdown-h3">The Virtual <span class="it">Team</span></span>
+            <span class="showdown-guest">Nick Goh &middot; Inspiro Consulting</span>
+          </span>
+        </a>
+        <a class="showdown-card" href="episode-03-seo-to-geo.html" data-reveal style="--d:120ms">
+          <span class="showdown-card-media"><img src="assets/ep03-key-art.jpg" alt="" loading="lazy" style="view-transition-name:ep03-art"></span>
+          <span class="showdown-date"><span>NOV</span><strong>13</strong></span>
+          <span class="showdown-copy">
+            <span class="showdown-ep mono">Day 03</span>
+            <span class="showdown-h3">SEO to <span class="it">GEO</span></span>
+            <span class="showdown-guest">Cindy Leong &middot; LinkedIn</span>
+          </span>
+        </a>
+        <a class="showdown-card" href="episode-04-six-ideas.html" data-reveal style="--d:180ms">
+          <span class="showdown-card-media"><img src="assets/vitaliy-nechaev.png" alt="" loading="lazy" style="object-position:50% 20%;view-transition-name:ep04-art"></span>
+          <span class="showdown-date"><span>DEC</span><strong>04</strong></span>
+          <span class="showdown-copy">
+            <span class="showdown-ep mono">Day 04</span>
+            <span class="showdown-h3">Six <span class="it">Ideas</span></span>
+            <span class="showdown-guest">Vitaliy Nechaev &middot; Cape.io</span>
+          </span>
+        </a>
+        <a class="showdown-card" href="episode-05-new-targeting.html" data-reveal style="--d:240ms">
+          <span class="showdown-card-media"><img src="assets/melissa-yik.png" alt="" loading="lazy" style="object-position:50% 15%;view-transition-name:ep05-art"></span>
+          <span class="showdown-date"><span>DEC</span><strong>04</strong></span>
+          <span class="showdown-copy">
+            <span class="showdown-ep mono">Day 05</span>
+            <span class="showdown-h3">New <span class="it">Targeting</span></span>
+            <span class="showdown-guest">Melissa Yik &amp; Shiva Grover &middot; M&amp;C Saatchi</span>
+          </span>
+        </a>
+        <a class="showdown-card" href="episode-06-the-feed-you-choose.html" data-reveal style="--d:300ms">
+          <span class="showdown-card-media"><img src="assets/yinren-peh.png" alt="" loading="lazy" style="object-position:50% 20%;view-transition-name:ep06-art"></span>
+          <span class="showdown-date"><span>DEC</span><strong>04</strong></span>
+          <span class="showdown-copy">
+            <span class="showdown-ep mono">Day 06 &middot; New episode</span>
+            <span class="showdown-h3">The Feed You <span class="it">Choose</span></span>
+            <span class="showdown-guest">Yinren Peh &middot; TikTok</span>
+          </span>
+        </a>
+        <div class="showdown-card is-soon" data-reveal style="--d:360ms">
+          <span class="showdown-copy showdown-soon-copy">
+            <span class="showdown-ep mono">Day 07</span>
+            <span class="showdown-h3 it">Coming soon</span>
+            <span class="showdown-guest">Date to be announced</span>
+          </span>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- To add an episode: turn its "Coming soon" card into a copy of the E01 card. -->
-    <div class="rail" data-rail-track>
-      <a class="rail-item" href="episode-01-vibe-coding.html">
-        <div class="thumb">
-          <img src="assets/ep01-key-art.jpg" alt="" width="2048" height="1536" loading="lazy" style="view-transition-name:ep01-art">
-          <span class="thumb-num" aria-hidden="true">01</span>
-          <span class="rail-watch mono">Watch</span>
-        </div>
-        <span class="rail-name">E01 · Vibe Coding</span>
-        <span class="rail-date mono">9 Oct 2026</span>
-      </a>
-      <a class="rail-item" href="episode-02-virtual-team.html">
-        <div class="thumb">
-          <img src="assets/ep02-group-photo.jpg" alt="" width="1600" height="1200" loading="lazy" style="object-position:50% 62%;view-transition-name:ep02-art">
-          <span class="thumb-num" aria-hidden="true">02</span>
-          <span class="rail-watch mono">Watch</span>
-        </div>
-        <span class="rail-name">E02 · The Virtual Team</span>
-        <span class="rail-date mono">30 Oct 2026</span>
-      </a>
-      <a class="rail-item" href="episode-03-seo-to-geo.html">
-        <div class="thumb">
-          <img src="assets/ep03-key-art.jpg" alt="" width="2576" height="1932" loading="lazy" style="view-transition-name:ep03-art">
-          <span class="thumb-num" aria-hidden="true">03</span>
-          <span class="rail-watch mono">Watch</span>
-        </div>
-        <span class="rail-name">E03 · SEO to GEO</span>
-        <span class="rail-date mono">13 Nov 2026</span>
-      </a>
-      <a class="rail-item" href="episode-04-six-ideas.html">
-        <div class="thumb">
-          <img src="assets/vitaliy-nechaev.png" alt="" width="1152" height="1536" loading="lazy" style="object-position:50% 20%;view-transition-name:ep04-art">
-          <span class="thumb-num" aria-hidden="true">04</span>
-          <span class="rail-watch mono">Watch</span>
-        </div>
-        <span class="rail-name">E04 · Six Ideas</span>
-        <span class="rail-date mono">4 Dec 2026</span>
-      </a>
-      <a class="rail-item" href="episode-05-new-targeting.html">
-        <div class="thumb">
-          <img src="assets/melissa-yik.png" alt="" width="475" height="421" loading="lazy" style="object-position:50% 15%;view-transition-name:ep05-art">
-          <span class="thumb-num" aria-hidden="true">05</span>
-          <span class="rail-watch mono">Watch</span>
-        </div>
-        <span class="rail-name">E05 · New Targeting</span>
-        <span class="rail-date mono">4 Dec 2026</span>
-      </a>
-      <a class="rail-item" href="episode-06-the-feed-you-choose.html">
-        <div class="thumb">
-          <img src="assets/yinren-peh.png" alt="" width="400" height="400" loading="lazy" style="object-position:50% 20%;view-transition-name:ep06-art">
-          <span class="thumb-num" aria-hidden="true">06</span>
-          <span class="rail-watch mono">Watch</span>
-        </div>
-        <span class="rail-name">E06 · The Feed You Choose</span>
-        <span class="rail-date mono">4 Dec 2026</span>
-      </a>
-      <div class="rail-item is-soon">
-        <div class="soon-box"><span class="it">Coming soon</span><span class="thumb-num" aria-hidden="true">07</span></div>
-        <span class="rail-name">E07 · TBA</span>
-        <span class="rail-date mono">Date to be announced</span>
+  <!-- ===== COMPANIES: who the speakers work for ===== -->
+  <section class="companies" id="companies">
+    <div class="wrap">
+      <div class="rule-row mono">
+        <span data-reveal>Behind the lineup</span><span class="muted" data-reveal>p. 03</span>
       </div>
+      <h2 class="companies-title" data-reveal>The companies behind the <span class="it">stories</span></h2>
+      <ul class="companies-grid">
+        <li data-reveal style="--d:0ms"><span class="companies-num mono">01</span><span class="companies-name">The LaunchLab <span class="it">&times;</span> SAS</span></li>
+        <li data-reveal style="--d:60ms"><span class="companies-num mono">02</span><span class="companies-name">Inspiro <span class="it">Consulting</span></span></li>
+        <li data-reveal style="--d:120ms"><span class="companies-num mono">03</span><span class="companies-name">LinkedIn</span></li>
+        <li data-reveal style="--d:180ms"><span class="companies-num mono">04</span><span class="companies-name">Cape<span class="it">.io</span></span></li>
+        <li data-reveal style="--d:240ms"><span class="companies-num mono">05</span><span class="companies-name">M&amp;C <span class="it">Saatchi</span></span></li>
+        <li data-reveal style="--d:300ms"><span class="companies-num mono">06</span><span class="companies-name">TikTok</span></li>
+      </ul>
     </div>
   </section>
 
