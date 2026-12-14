@@ -6,9 +6,9 @@
 .site-nav { display: flex; gap: clamp(12px, 3vw, 28px); }
 
 /* ---------- Festival hero ----------
-   A fixed night look, independent of the day/night toggle, same
-   reasoning as the lineup poster below it: an event's own opening
-   page doesn't change with the time of day you look at it. */
+   Stays dark and photographic in both modes (there's no bright-daylight
+   festival photo to switch to), but golden-hour warms the same photo
+   with a sunset-toned filter instead of leaving it untouched. */
 
 .festival-hero {
   position: relative; min-height: 100vh; min-height: 100svh;
@@ -44,6 +44,18 @@
   background-image: url("../assets/festival-grain.webp");
   background-size: 420px; mix-blend-mode: overlay; opacity: .25; pointer-events: none;
 }
+/* Golden-hour: same night photo, warmed up like it was shot at sunset
+   instead of 11pm. The base colour and the gradient's bottom stop both
+   shift too, so the photo doesn't fade into a cold edge. */
+html[data-palette="golden-hour"] .festival-hero { background: #241006; }
+html[data-palette="golden-hour"] .festival-hero-bg {
+  filter: sepia(.45) saturate(1.5) hue-rotate(-12deg) brightness(1.12) contrast(1.04);
+}
+html[data-palette="golden-hour"] .festival-hero-bg::after {
+  background: linear-gradient(180deg, rgba(60, 24, 8, .75) 0%, rgba(90, 40, 14, .3) 28%, rgba(70, 30, 10, .45) 62%, #241006 100%);
+}
+html[data-palette="golden-hour"] .festival-hero-fog { opacity: .07; }
+html[data-palette="golden-hour"] .festival-hero-glow { opacity: .32; filter: hue-rotate(-18deg) saturate(1.3) brightness(1.1); }
 .festival-hero-inner {
   max-width: 1240px; margin: 0 auto; width: 100%;
   display: flex; flex-direction: column; gap: 18px;
@@ -126,11 +138,10 @@
 }
 
 /* ---------- Lineup: festival poster ----------
-   A fixed-look section, independent of the light/dark palette toggle,
-   the way a festival's own lineup poster doesn't change with the time
-   of day you look at it. Photographic assets only: a real stage
-   lighting truss as the top band, grain overlay, and a brick-wall
-   neon-sign photo cropped into per-episode number tiles. */
+   Photographic assets only: a real stage lighting truss as the top
+   band, grain overlay, and a brick-wall neon-sign photo cropped into
+   per-episode number tiles. Warms up under golden-hour, same as the
+   hero above it. */
 .lineup {
   position: relative; overflow: hidden; isolation: isolate;
   padding: clamp(90px, 15vh, 160px) 0 clamp(70px, 10vh, 110px);
@@ -149,6 +160,13 @@
   position: absolute; inset: 0; z-index: -1;
   background-image: url("../assets/festival-grain.webp");
   background-size: 420px; mix-blend-mode: overlay; opacity: .3; pointer-events: none;
+}
+html[data-palette="golden-hour"] .lineup { background: #241006; }
+html[data-palette="golden-hour"] .lineup-bg {
+  filter: sepia(.45) saturate(1.4) hue-rotate(-12deg) brightness(1.15);
+}
+html[data-palette="golden-hour"] .lineup-bg::after {
+  background: linear-gradient(180deg, rgba(60, 24, 8, .2) 0%, rgba(60, 24, 8, .7) 55%, #241006 100%);
 }
 .lineup-head { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 0 var(--gutter) clamp(32px, 5vw, 56px); }
 .gear-chip--lineup { position: absolute; top: 2px; right: var(--gutter); }
